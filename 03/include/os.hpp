@@ -30,6 +30,5 @@ class SharedMemory {
 class System {
   public:
     int GetPid();
-    bool IsExists(const std::string& name);
 };
 }

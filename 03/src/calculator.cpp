@@ -1,4 +1,4 @@
-#include "../include/calculator.hpp"
+#include "calculator.hpp"
 
 #include <cstdlib>
 #include <cstring>

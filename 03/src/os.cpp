@@ -1,4 +1,4 @@
-#include "../include/os.hpp"
+#include "os.hpp"
 
 #include <cstring>
 #include <unistd.h>
@@ -99,8 +99,5 @@ void SharedMemory::Remove(const std::string& name) {
 
 int System::GetPid() {
     return getpid();
-}
-bool System::IsExists(const std::string& name) {
-    return access(name.c_str(), F_OK) != -1;
 }
 }

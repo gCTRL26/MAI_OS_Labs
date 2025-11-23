@@ -1,4 +1,4 @@
-#include "include/calculator.hpp"
+#include "calculator.hpp"
 #include <iostream>
 
 int main(int argc, char* argv[]) {
