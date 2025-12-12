@@ -7,5 +7,6 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 RUN pip install numpy --break-system-packages
+RUN apt-get update && apt-get install -y strace
 # Устанавливаем рабочую директорию
 WORKDIR /workspace
