@@ -9,6 +9,7 @@ void PrintHelp() {
     std::cout << "\nКоманды:\n";
     std::cout << "  @username message - отправить сообщение пользователю\n";
     std::cout << "  history - показать историю полученных сообщений\n";
+    std::cout << "  search <текст> - поиск по полученным сообщениям\n";
     std::cout << "  clear - очистить историю\n";
     std::cout << "  help - эта справка\n";
     std::cout << "  quit - выход\n\n";
@@ -89,6 +90,26 @@ int main() {
                 std::cout << "Сообщение отправлено пользователю " << to << std::endl;
             } else {
                 std::cout << "Не удалось отправить сообщение" << std::endl;
+            }
+        }
+        else if (line.rfind("search", 0) == 0) {
+            std::string query = line.substr(7);
+            if (query.empty()) {
+                std::cout << "Пустой запрос\n";
+                continue;
+            }
+            auto messages = client.GetReceivedMessages();
+            size_t found_count = 0;
+            for (const auto& msg : messages) {
+                if (msg.GetContent().find(query) != std::string::npos) {
+                    PrintMessage(msg);
+                    ++found_count;
+                }
+            }
+            if (found_count == 0) {
+                std::cout << "Ничего не найдено\n";
+            } else {
+                std::cout << "Найдено: " << found_count <<"\n";
             }
         }
         else {
